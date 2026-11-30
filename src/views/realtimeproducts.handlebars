@@ -1,0 +1,79 @@
+
+<section class="realtime-section">
+
+    <div class="section-heading">
+        <span class="eyebrow">ACTUALIZACIONES EN VIVO</span>
+
+        <h1>Productos en tiempo real</h1>
+
+        <p>
+            Nuestro catálogo se actualiza automáticamente
+            cuando se crea, modifica o elimina un producto.
+        </p>
+
+        <span class="live-indicator">
+            <span class="live-dot"></span>
+            Conectado a actualizaciones
+        </span>
+    </div>
+
+    <section id="product-list" class="products">
+
+        {{#each products}}
+
+            <article class="product" id="product-{{this._id}}">
+
+                <div class="product-image">
+                    {{#if this.thumbnails.[0]}}
+                        <img src="{{this.thumbnails.[0]}}" alt="{{this.title}}">
+                    {{else}}
+                        <div class="image-placeholder">✧</div>
+                    {{/if}}
+
+                    <span class="product-category">
+                        {{this.category}}
+                    </span>
+                </div>
+
+                <div class="product-info">
+                    <h3>{{this.title}}</h3>
+
+                    <p class="product-description">
+                        {{this.description}}
+                    </p>
+
+                    <div class="product-details">
+                        <span class="product-price">
+                            ${{this.price}}
+                        </span>
+
+                        <span class="product-stock">
+                            Stock: {{this.stock}}
+                        </span>
+                    </div>
+
+                    {{#if this.status}}
+                        <span class="status-available">Disponible</span>
+                    {{else}}
+                        <span class="status-unavailable">No disponible</span>
+                    {{/if}}
+                </div>
+
+            </article>
+
+        {{else}}
+
+            <div id="empty-message" class="empty-state">
+                <span>✧</span>
+                <h3>Todavía no hay productos</h3>
+                <p>Cuando agregues productos aparecerán en esta sección.</p>
+            </div>
+
+        {{/each}}
+
+    </section>
+
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/realtime.js"></script>

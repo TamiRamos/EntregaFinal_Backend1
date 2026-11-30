@@ -1,0 +1,230 @@
+/* =====================================
+   AMBAR NAILS - ESTILOS GENERALES
+===================================== */
+
+:root {
+    --rosa: #d9a6ad;
+    --rosa-claro: #f8e9eb;
+    --rosa-oscuro: #a96876;
+    --nude: #f7f1eb;
+    --dorado: #c5a46d;
+    --blanco: #ffffff;
+    --texto: #514347;
+    --gris: #81777a;
+    --sombra: 0 5px 20px rgba(80, 50, 55, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--nude);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* =====================================
+   ENCABEZADO
+===================================== */
+
+header {
+    background-color: var(--blanco);
+    padding: 25px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-bottom: 2px solid var(--rosa-claro);
+    box-shadow: var(--sombra);
+}
+
+header h1 {
+    color: var(--rosa-oscuro);
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: var(--rosa-oscuro);
+}
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    min-height: 65vh;
+}
+
+h2 {
+    color: var(--rosa-oscuro);
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--rosa-oscuro);
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--gris);
+}
+
+/* =====================================
+   PRODUCTOS
+===================================== */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.product {
+    background-color: var(--blanco);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: var(--sombra);
+    border: 1px solid #f1dfe2;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(80, 50, 55, 0.14);
+}
+
+.product h3 {
+    font-size: 21px;
+}
+
+.product p {
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.product p:last-child {
+    color: var(--rosa-oscuro);
+    font-weight: 600;
+}
+
+/* =====================================
+   MENSAJES
+===================================== */
+
+#empty-message {
+    background-color: var(--blanco);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    width: 100%;
+}
+
+/* =====================================
+   BOTONES
+===================================== */
+
+button,
+.btn {
+    display: inline-block;
+    background-color: var(--rosa-oscuro);
+    color: var(--blanco);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 25px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover,
+.btn:hover {
+    background-color: #895361;
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   FORMULARIOS
+===================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 8px 0 15px;
+    border: 1px solid #e4cbd0;
+    border-radius: 8px;
+    background-color: var(--blanco);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--texto);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--rosa-oscuro);
+    box-shadow: 0 0 5px rgba(169, 104, 118, 0.2);
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    main {
+        width: 92%;
+        margin: 25px auto;
+    }
+
+    h2 {
+        font-size: 25px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}

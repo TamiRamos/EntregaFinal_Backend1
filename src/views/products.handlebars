@@ -1,0 +1,56 @@
+<section class="page-container catalog-page">
+    <div class="page-heading">
+        <span class="eyebrow">ÁMBAR NAILS</span>
+        <h1>Nuestra colección</h1>
+        <p>Elegí tus diseños favoritos.</p>
+    </div>
+
+    <div class="catalog-top">
+        <h2>Productos disponibles</h2>
+        <a href="/" class="secondary-button">♡ Volver al carrito</a>
+    </div>
+
+    <div class="products">
+        {{#each products}}
+        <article class="product-card">
+            <div class="product-info">
+                <span class="product-category">{{this.category}}</span>
+                <h3>{{this.title}}</h3>
+                <p>{{this.description}}</p>
+
+                <div class="product-bottom">
+                    <strong class="product-price">${{this.price}}</strong>
+                </div>
+
+                <div class="product-buy"
+                     data-id="{{this._id}}"
+                     data-title="{{this.title}}"
+                     data-price="{{this.price}}"
+                     data-stock="{{this.stock}}">
+
+                    <button class="add-button" type="button">
+                        Agregar al carrito ♡
+                    </button>
+
+                    <div class="quantity-control" hidden>
+                        <button class="quantity-minus" type="button">−</button>
+                        <span class="quantity-value">0</span>
+                        <button class="quantity-plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+        </article>
+        {{else}}
+        <div class="empty-products">
+            <h2>No hay productos cargados</h2>
+            <p>Volvé a intentarlo más tarde.</p>
+        </div>
+        {{/each}}
+    </div>
+
+    <div class="catalog-bottom">
+        <a href="/" class="secondary-button">♡ Volver al carrito</a>
+    </div>
+</section>
+
+<script src="/js/store.js"></script>
