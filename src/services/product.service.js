@@ -44,7 +44,7 @@ class ProductService {
             filter.category = query.category;
         }
 
-        if (query.status !== undefined) {
+        if (query.status === "true" || query.status === "false") {
             filter.status = query.status === "true";
         }
 

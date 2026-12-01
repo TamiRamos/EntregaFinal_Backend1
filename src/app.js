@@ -25,9 +25,13 @@ app.engine(
     "handlebars",
     engine({
         defaultLayout: "main",
-        layoutsDir: path.join(__dirname, "views/layouts")
+        layoutsDir: path.join(__dirname, "views/layouts"),
+        helpers: {
+            eq: (a, b) => a === b
+        }
     })
 );
+
 
 app.set("view engine", "handlebars");
 app.set("views", path.join(__dirname, "views"));

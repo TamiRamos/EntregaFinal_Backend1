@@ -1,56 +1,213 @@
-<section class="page-container catalog-page">
+
+<section class="page-container products-page">
+
     <div class="page-heading">
         <span class="eyebrow">ÁMBAR NAILS</span>
-        <h1>Nuestra colección</h1>
-        <p>Elegí tus diseños favoritos.</p>
+        <h1>Nuestros productos</h1>
+        <p>Descubrí todos nuestros diseños y elegí tus favoritos.</p>
     </div>
 
     <div class="catalog-top">
-        <h2>Productos disponibles</h2>
-        <a href="/" class="secondary-button">♡ Volver al carrito</a>
+        <a href="/realtimeproducts" class="primary-button">
+            + Agregar productos
+        </a>
+
+        <a href="/" class="secondary-button">
+            ♡ Ir al carrito
+        </a>
     </div>
 
-    <div class="products">
-        {{#each products}}
-        <article class="product-card">
-            <div class="product-info">
-                <span class="product-category">{{this.category}}</span>
-                <h3>{{this.title}}</h3>
-                <p>{{this.description}}</p>
+    <!-- FILTROS DEL CATÁLOGO -->
+    <section class="filters-section">
+        <h2>Filtrar productos</h2>
 
-                <div class="product-bottom">
-                    <strong class="product-price">${{this.price}}</strong>
-                </div>
+        <form action="/products" method="GET" class="filters-form">
 
-                <div class="product-buy"
-                     data-id="{{this._id}}"
-                     data-title="{{this.title}}"
-                     data-price="{{this.price}}"
-                     data-stock="{{this.stock}}">
+            <div>
+                <label for="category">Categoría</label>
+                <select name="category" id="category">
+                    <option value="">Todas las categorías</option>
 
-                    <button class="add-button" type="button">
-                        Agregar al carrito ♡
-                    </button>
-
-                    <div class="quantity-control" hidden>
-                        <button class="quantity-minus" type="button">−</button>
-                        <span class="quantity-value">0</span>
-                        <button class="quantity-plus" type="button">+</button>
-                    </div>
-                </div>
+                    {{#each categories}}
+                        <option value="{{this}}"
+                            {{#if (eq this ../selectedCategory)}}selected{{/if}}>
+                            {{this}}
+                        </option>
+                    {{/each}}
+                </select>
             </div>
-        </article>
-        {{else}}
-        <div class="empty-products">
-            <h2>No hay productos cargados</h2>
-            <p>Volvé a intentarlo más tarde.</p>
+
+            <div>
+                <label for="status">Disponibilidad</label>
+                <select name="status" id="status">
+                    <option value="">Todos</option>
+                    <option value="true"
+                        {{#if (eq selectedStatus "true")}}selected{{/if}}>
+                        Disponibles
+                    </option>
+                    <option value="false"
+                        {{#if (eq selectedStatus "false")}}selected{{/if}}>
+                        No disponibles
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label for="sort">Ordenar por precio</label>
+                <select name="sort" id="sort">
+                    <option value="">Sin ordenar</option>
+                    <option value="asc"
+                        {{#if (eq selectedSort "asc")}}selected{{/if}}>
+                        Menor a mayor
+                    </option>
+                    <option value="desc"
+                        {{#if (eq selectedSort "desc")}}selected{{/if}}>
+                        Mayor a menor
+                    </option>
+                </select>
+            </div>
+
+            <button type="submit" class="primary-button">
+                Aplicar filtros
+            </button>
+
+            <a href="/products" class="secondary-button">
+                Limpiar filtros
+            </a>
+
+        </form>
+    </section>
+
+    <!-- PRODUCTOS DISPONIBLES -->
+    <section class="products-section">
+
+        <h2>Productos disponibles</h2>
+
+        <div class="products">
+
+            {{#each products}}
+
+                <article class="product-card">
+
+                    <div class="product-image">
+                        {{#if this.thumbnails.[0]}}
+                            <img src="{{this.thumbnails.[0]}}" alt="{{this.title}}">
+                        {{else}}
+                            <div class="image-placeholder">✧</div>
+                        {{/if}}
+
+                        <span class="product-category">
+                            {{this.category}}
+                        </span>
+                    </div>
+
+                    <div class="product-info">
+
+                        <h3>{{this.title}}</h3>
+
+                        <p class="product-description">
+                            {{this.description}}
+                        </p>
+
+                        <div class="product-details">
+                            <span class="product-price">
+                                ${{this.price}}
+                            </span>
+
+                            <span class="product-stock">
+                                Unidades: {{this.stock}}
+                            </span>
+                        </div>
+
+                        {{#if this.status}}
+                            {{#if this.stock}}
+                                <span class="status-available">
+                                    Disponible
+                                </span>
+                            {{else}}
+                                <span class="status-unavailable">
+                                    Sin unidades disponibles
+                                </span>
+                            {{/if}}
+                        {{else}}
+                            <span class="status-unavailable">
+                                No disponible
+                            </span>
+                        {{/if}}
+
+                        <div
+                            class="product-buy"
+                            data-id="{{this._id}}"
+                            data-title="{{this.title}}"
+                            data-price="{{this.price}}"
+                            data-stock="{{this.stock}}"
+                        >
+
+                            <button
+                                class="add-button"
+                                type="button"
+                                {{#unless this.status}}disabled{{/unless}}
+                                {{#unless this.stock}}disabled{{/unless}}
+                            >
+                                Agregar al carrito ♡
+                            </button>
+
+                            <div class="quantity-control" hidden>
+                                <button class="quantity-minus" type="button">−</button>
+                                <span class="quantity-value">0</span>
+                                <button class="quantity-plus" type="button">+</button>
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="/products/{{this._id}}"
+                            class="secondary-button"
+                        >
+                            Ver detalle
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {{else}}
+
+                <div class="empty-state">
+                    <span>✧</span>
+                    <h3>No se encontraron productos</h3>
+                    <p>Probá cambiar los filtros o agregar nuevos productos.</p>
+                </div>
+
+            {{/each}}
+
         </div>
-        {{/each}}
+
+    </section>
+
+    <!-- PAGINACIÓN -->
+    <div class="pagination">
+
+        {{#if hasPrevPage}}
+            <a href="{{prevUrl}}" class="secondary-button">
+                ← Página anterior
+            </a>
+        {{/if}}
+
+        <span>
+            Página {{page}} de {{totalPages}}
+        </span>
+
+        {{#if hasNextPage}}
+            <a href="{{nextUrl}}" class="secondary-button">
+                Página siguiente →
+            </a>
+        {{/if}}
+
     </div>
 
-    <div class="catalog-bottom">
-        <a href="/" class="secondary-button">♡ Volver al carrito</a>
-    </div>
 </section>
 
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/catalog-live.js"></script>
 <script src="/js/store.js"></script>
